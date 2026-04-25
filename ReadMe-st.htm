@@ -1,0 +1,193 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+<META http-equiv="Content-Type" content="text/html; charset=Shift_JIS">
+<META name="GENERATOR" content="IBM WebSphere Studio Homepage Builder Version 7.0.0.0 for Windows">
+<META http-equiv="Content-Style-Type" content="text/css">
+<title>ReadMe</title></head>
+<BODY bgcolor="#000000" text="#ffffff"><br><br>
+<center><h2>StarTraders2GalaxyForce ver,1.0・ReadMe</h2></center>
+<blockquote>StarTradersはカスタムした熊吾郎が非常に未熟であるため、設置は難しいかもしれません。<br>
+そのことをご了承の上、設置を試みてください。<BR>
+<BR>
+今回の改造点・・・・・<BR>
+私の念願、船に攻撃力、防御力がつきました。<BR>
+そのため戦闘が緊迫してきたと思います。戦闘より船選びかもしれません。<BR>
+<BR>
+改造したデータを紹介します。<BR>
+list , battle , cbattle , ctrade , yard , sea 各cgiです。<BR>
+基本的に代入値、およびシップデータをゲットするときの数値です。<br>
+<BR>
+今後、船の追加などをされる場合の注意点・・・・<BR>
+攻撃力はいくら上げてもかまいませんが、<BR>
+防御力に関しては、最高値をバランスよく配分してください。<BR>
+理由は、指揮力を150とすれば、最高船を持って１７・・・<BR>
+計算式は　　最高指揮力＋（所持船数×防御力）＜３００<BR>
+こうしなければ回避率が１００％を越してしまいます。<BR>
+例１５０＋（１７×８）＝２８６　　　　　２８６÷３＝９５．３３３・・・・・<BR>
+この数値が回避率です。参考までに・・・・<BR>
+初期の設定では、８までにしておいてください。<BR>
+<BR>
+今後の予定・・・・予定は未定（＾＾；　　　　勢力を２つから４つにしたいです。<BR>
+まだスクリプトがエラーを出すためなんとも・・・・どこかでおしえてくれないかな？（＾＾；<br>
+<UL>
+<LI>StarTradersとは<br>
+  新銀河系を背景としたCGIのネット・シミュレーションゲームです。<br>
+  海賊王・冒険王・交易王を目指すもよし、惑星都市などを作って星を盛り上げるも良し、自由にプレイできるシミュレーションゲームです。<br><br>
+<br>
+  <LI>利用規定<br>
+  <br>
+  必ず<a href="http://www.kosumi.vxx.jp/rules.htm">「Net Castle スクリプト利用規定」</a>をお読み下さい。<br>
+  ダウンロードされた方は利用規定に同意されたものと見なします。<br>
+  <br>
+  これは熊吾郎がカスタムした元々のスクリプト<BR>
+  ネット航海時代のオリジナル版の規定に準じます。<BR>
+特に著作権に関しては厳しく対処させていただきます<br>
+  <LI>内容<br><br>
+解凍すると以下のものが入っているはずです。<pre>sea.cgi         本体
+new.cgi         新規登録用スクリプト
+list.cgi                プレイヤーリスト等用スクリプト
+setting.cgi     以下サブスクリプト
+bar.cgi
+battle.cgi
+cadmin.cgi
+cbattle.cgi
+city.cgi
+csys.cgi
+ctrade.cgi
+event.cgi
+intro.cgi
+mail.cgi
+move.cgi
+rank.cgi
+sys.cgi
+test.cgi
+trade.cgi
+yard.cgi                ここまでサブスクリプト
+jcode.pl                日本語ライブラリ
+event.dat               事件書き込み用データ
+index.html      ダミーファイル
+explanation.html        簡単な画面説明
+how.html                簡単な遊び方
+ReadMe.htm      今参照しているファイル
+dataフォルダ    エリアデータ、アイテムデータ、冒険情報データを格納
+imgフォルダ     画像ファイルを格納
+guildフォルダ　ギルドCGI
+for guild.LZH   ギルド用圧縮ファイル
+<br>
+</pre>
+<LI>設置ディレクトリ例<br><br><pre>          cgi-bin
+            └ sea(777 or 707)
+                ├ sea.cgi(755)
+                ├ new.cgi(755)
+                ├ list.cgi(755)
+                ├ admin.cgi(755)
+                ├ その他.cgi(644)
+                ├ index.html
+                ├ imgディレクトリ
+                │  └ 画像ファイル
+                ├ usrdirディレクトリ(777 or 707)(名前は変更してください)
+                ├ cityディレクトリ(777 or 707)(名前は変更してください)
+                ├ dataディレクトリ(777 or 707)(名前は変更してください)
+                │   └ datファイル(1001～1009.datは666、それ以外は644)
+                ├ event.dat(666)
+                ├ jcode.pl(644)
+　　　　　　　　└ guildディレクトリ（設定法はギルドフォルダ内のReadmeを・・）<br></pre>
+<LI>スクリプトの設定<br><br>
+sea.cgi、new.cgi、list.cgi、setting.iniは変更する必要があります。<br>
+スクリプト内に説明がありますので基本的には中を見て設定してください。<br>
+ここでは特に重要な部分を注意しておきます。<br><br>
+まずsea.cgi、new.cgi、list.cgiにおいて<br>
+一行目の<br>
+#!/usr/bin/perl<br>
+をサーバに合わせて変更してください。<br>
+通常は　#!/usr/bin/perl　か　#!/usr/local/bin/perl　のどちらかです。<br><br>
+setting.iniにおいて<br>
+$adps = '0123';<br>
+「0123」を変更してください。管理人パスワードです。<br><br>
+$usrdir  = 'usrdir';<br>
+$datadir = 'data';<br>
+$citydir = 'city';<br>
+それぞれ各自のディレクトリ設定に従って変更してください。<br><br>
+$lockkey = 2;<br>
+ファイルのロックをするかどうかです。2で上手く作動しない場合1を試してください。<br><br>
+<br>
+ギルド制度を設けていて、プロフィールに所属ギルドを表示させたい場合は、<br>
+「for guild.LZH」に入っているintro.cgiとlist.cgiに差し替えてください。<br><br>
+<br>
+<LI>アクセス<br><br>
+sea.cgiにリンクしてください。<br><br>
+<br>
+<LI>サポート<br><br>
+<a href="http://www.kosumi.vxx.jp/">Net Castle</a>のサポート掲示板にてサポートいたしますが、<br>
+必ずしも回答できるものではありませんので、あらかじめご了承下さい。<br><br>
+<br>
+<LI>応用<br><br>
+  冒険情報、船、トレード品等はデータフォルダのデータを変更することで<br>
+自由に追加・削除できます。<br>
+まず、冒険情報について説明します。<br><br>
+  例えばalfa.datの中を覗くと<br>
+  <b>1001,112,5,「この惑星にアルファ原石があるかって？&lt;br&gt;惑星セタのパブに行ってみな。」<BR>
+1001,111,5,「アルファ原石？いまどきそんなもの使わないが、&lt;br&gt;まあ案内してやるよ。&lt;br&gt;ドックのほうから行くんだ。」<BR>
+1001,111,2,アルファ原石を発見,アルファ原石</b><br>
+となっています。<br>
+各行の意味は、<br>
+  <b>エリアナンバー,港ナンバー,ポイントナンバー,メッセージ(,財宝)</b><br>
+となっています。<br>
+港ナンバー等はエリアデータ（1001～1009.dat）を参照してください。<br>
+エリアデータの各行の先頭が港ナンバーです。<br>
+  ポイントナンバーは1=スペースポート、2=スペースドック、3=トレードマーケット、4=スターベース、5=パブ、6=アタック、です。<br>
+港ナンバーの港の、ポイントナンバーの場所にいると、メッセージが表示されます。<br>
+最後の行にのみ、もう一つ要素を付け加えることが出来て、<br>
+これがある場合、財宝として入手することになります。<br>
+  つまり、この例の場合、「惑星セタ」の「ドック」に着いた瞬間、「アルファ原石」が入手されます。<br>
+メッセージには次のメッセージ表示ポイントへのヒントを書くと良いでしょう。<br>
+いろいろなデータを見て、検討してみてください。<br>
+新しく冒険情報のデータを作成する場合、ファイル名は何でも良いので（ただし数字は×）拡張子を.datにして下さい。<br>
+そして、「a_list.dat」にデータを追加する必要があります。<br>
+  <b>1001&lt;&gt;&lt;&gt;400&lt;&gt;alfa.dat&lt;&gt;「カブカに行けばアルファ原石のことが聞けると思うけどな」&lt;&gt;</b><br>
+という行があると思います。これは<br>
+  <b>情報販売エリア&lt;&gt;情報販売港&lt;&gt;価格&lt;&gt;ファイル名&lt;&gt;買ったときに表示されるメッセージ&lt;&gt;</b><br>
+となっています。（最後に&lt;&gt;を必ず入れてください！）<br>
+同じようにして新しく作った冒険情報に合わせて追加してください。<br><br>
+  次に船ですが、データの説明だけしておきます。<B>（他サイトとの違いができてます。重要です）</B><br>
+船のデータが入っているのはitem.datです。<br>
+  <b>スターライト級&lt;&gt;1&lt;&gt;fighter1.gif&lt;&gt;1001・・中略・・1009&lt;&gt;&lt;&gt;100&lt;&gt;50&lt;&gt;12&lt;&gt;1200&lt;&gt;5&lt;&gt;2&lt;&gt;</b><br>
+一行目は以上のようになっています。意味は以下の通りです。<br>
+  <b>名前&lt;&gt;（船の場合は1）&lt;&gt;画像ファイル&lt;&gt;販売エリア&lt;&gt;販売港&lt;&gt;積載量&lt;&gt;HP&lt;&gt;速度&lt;&gt;価格&lt;&gt;攻撃力&lt;&gt;防御力&lt;&gt;</b><br>
+  <br>
+交易品に関してはエリアデータの各行が各港に対応しています。<br>
+これもデータの説明だけしておきます。<br>
+  <b>102&lt;&gt;衛星ルト&lt;&gt;41,-8&lt;&gt;ウラン,200△ガンマ石,100△武器,250&lt;&gt;1&lt;&gt;</b><br>
+これは<br>
+  <b>港ナンバー&lt;&gt;名前&lt;&gt;北緯（南緯の場合は-）,東経（西経の場合は-）&lt;&gt;取り扱い積荷名1,価格1△取り扱い積荷名2,価格2（△で区切って入れる）&lt;&gt;物価指数&lt;&gt;</b><br>
+となっています。<br><br>
+<br>
+  <LI>謝辞<BR>
+  StarTradersカスタムにあたり、スクリプト提供もとの、<BR>
+  Ｎｅｔ Ｃａｓｔｌｅ様に改めて御礼申し上げます。<BR>
+  その他様々な形でカスタムする際の質問に答えていただいた方々、<BR>
+  本当にありがとうございました。<BR>
+  <BR>
+  熊吾郎<BR><BR>
+  <LI>謝辞<br>
+  <br>
+「ネット航海時代」の作成に付きまして、<a href="http://www.area-s.com/" target="_blank">Missing Link</a>様の「PeoPle」を
+大変参考にさせていただきました。<br>
+また、そのまま流用させていただいたサブルーチンも多数あります。<br>
+詳細は以下の通りです。<br>
+流用：<br>
+sub add_record,sub open_dat,sub write_dat,sub get_date,sub get_host,sub get_cookie,sub set_cookie,sub decode,javascript部分<br><br>
+特に参考にさせていただいたもの：<br>
+sub player_list,sub id_list,sub get_iuser,sub set_iuser,sub get_alluser,sub history等、多数<br><br>
+非常に多くの部分を活用させていただきました。<br>
+ここで改めてお礼申し上げます。<br>
+</UL>
+</blockquote>
+<P align="center">Edit by : <A href="http://webfactry.tripod.co.jp" target="_blank">WebFactry</A><br>
+<BR>
+<a href="http://www.kosumi.vxx.jp/">Net Castle</a></P>
+<P align="center"><IFRAME WIDTH=468 HEIGHT=60 FRAMEBORDER=0 SCROLLING=NO SRC="http://www.b-click.net/cgi-bin/click/cad.cgi?gp=19&bc=14458">
+<a href="http://www.b-click.net/cgi-bin/gif/ad.cgi?BC=14458&GP=31&PG=1&JP=1" target="_blank"><img src="http://www.b-click.net/cgi-bin/gif/ad.cgi?BC=14458&GP=31&PG=1" width=468 height=60 BORDER=0></a></IFRAME>
+<br><FONT size="-1"><a href="http://www.b-click.net/">b-click</a></FONT></P>
+</BODY>
+</html>

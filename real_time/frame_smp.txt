@@ -1,0 +1,20 @@
+<HTML>
+<HEAD>
+<TITLE>リアルタイムカウンターサンプルページ</TITLE>
+</HEAD>
+<FRAMESET rows="100,*" border=0 framespacing=0>
+<FRAMESET cols="160,*" border=0 framespacing=0>
+    <FRAME src="real_time.cgi" frameborder="1" name="real">
+    <FRAME src="upper.html" frameborder="1" name="upper">
+</FRAMESET>
+<FRAMESET cols="160,*" border=0 framespacing=0>
+    <FRAME src="side.html" frameborder="1">
+    <FRAME src="main.html" frameborder="1">
+</FRAMESET>
+    <NOFRAMES>
+    <BODY>
+
+    </BODY>
+    </NOFRAMES>
+</FRAMESET>
+</HTML>

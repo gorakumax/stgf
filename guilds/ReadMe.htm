@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+<META http-equiv="Content-Type" content="text/html; charset=Shift_JIS">
+<META name="GENERATOR" content="IBM WebSphere Studio Homepage Builder Version 7.0.1.0 for Windows">
+<META http-equiv="Content-Style-Type" content="text/css">
+<title>ReadMe</title></head>
+<BODY bgcolor="#000000" text="#ffffff"><br><br>
+<center><h2>Guilds・ReadMe</h2></center>
+<blockquote>
+<UL>
+<LI>Guildsとは<br><br>
+多目的（？）ギルド式伝言板です。<br>
+ギルドというチーム毎に伝言板をパスワードにて共有できます。<br>
+ネットゲームなどのサポートプログラムとしてお使い下さい。
+<br><br>
+<br>
+<LI>利用規定<br><br>
+必ず<a href="http://www.kosumi.vxx.jp/rules.htm">「Net Castle スクリプト利用規定」</a>をお読み下さい。<br>
+ダウンロードされた方は利用規定に同意されたものと見なします。<br><br>
+<br>
+<LI>内容<br><br>
+解凍すると以下のものが入っているはずです。<pre>
+guilds.cgi	本体
+new.cgi		サブスクリプト
+jcode.pl		日本語ライブラリ
+index.html	ダミーファイル
+ReadMe.htm	今参照しているファイル
+boad.gif		画像ファイル
+</pre>
+<LI>設置ディレクトリ例<br><br><pre>
+          cgi-bin
+            └ guilds(777 or 707)
+                ├ guilds.cgi(755)
+                ├ new.cgi(644)
+                ├ index.html
+                ├ boad.gif
+                ├ dataディレクトリ(777 or 707)(名前は変更してください)
+                └ jcode.pl(644)
+</pre>
+<br><br>
+<LI>スクリプトの設定<br><br>
+guilds.cgiは変更する必要があります。<br>
+スクリプト内に説明がありますので基本的には中を見て設定してください。<br>
+ここでは特に重要な部分を注意しておきます。<br><br>
+一行目の<br>
+#!/usr/bin/perl<br>
+をサーバに合わせて変更してください。<br>
+通常は　#!/usr/bin/perl　か　#!/usr/local/bin/perl　のどちらかです。<br><br>
+$adps = '0123';<br>
+「0123」を変更してください。管理人パスワードです。<br><br>
+$datadir = 'data';<br>
+データディレクトリ設定に従って変更してください。<br><br>
+$lockkey = 2;<br>
+ファイルのロックをするかどうかです。2で上手く作動しない場合1を試してください。<br><br>
+<br>
+<LI>アクセス<br><br>
+guilds.cgiにリンクしてください。<br><br>
+<br>
+<LI>使い方<br><br>
+トップページ下部の「ギルド新規設立」をクリックすると新規設立画面に飛びます。<br>
+管理パスワード、ギルドパスワードの設定には注意してください。<br>
+ギルドパスワードはギルド員で共有することにより、伝言板の閲覧が出来ます。<br>
+ギルドパスワードを半角でshowすれば、そのギルドの伝言板の閲覧にパスワードは必要なくなります。<br>
+メンバーの追加・削除、ギルドの解散、告示の変更等は管理パスワードが必要となります。<br>
+CGI内部で設定した管理人パスワードは、全てのギルドの全てのパスワードにおいて有効です。<br>
+<br><br>
+  <LI>サポート<br>
+  <br>
+  <a href="http://www.kosumi.vxx.jp/">Net Castle</a>のサポート掲示板にてサポートいたしますが、<br>
+  必ずしも回答できるものではありませんので、あらかじめご了承下さい。<br>
+  <br>
+  このスクリプトは熊吾郎はタイトル文字など以外はほとんどいじってません。<br>
+　ですのでサポートはほとんどできないかと・・・・思います。
+</UL>
+</blockquote>
+<br><center><a href="http://www.kosumi.vxx.jp/">Net Castle</a></center><br>
+</BODY>
+</html>
